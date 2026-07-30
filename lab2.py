@@ -136,6 +136,7 @@ def evaluar_grupo(consultas, documentos, embeddings_documentos, modelo, titulo):
     """Ejecuta ambas búsquedas y devuelve la mejor similitud de cada consulta."""
     mejores_similitudes = []
 
+    print(f"\n{titulo}\n")
     for consulta in consultas:
         resultados_embeddings = busqueda_embeddings(
             consulta,
