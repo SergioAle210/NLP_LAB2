@@ -134,7 +134,6 @@ def imprimir_resultados(consulta, documentos, resultados_embeddings, resultados_
 
 def evaluar_grupo(consultas, documentos, embeddings_documentos, modelo, titulo):
     """Ejecuta ambas búsquedas y devuelve la mejor similitud de cada consulta."""
-    print(f"\n{'=' * 80}\n{titulo}\n{'=' * 80}")
     mejores_similitudes = []
 
     for consulta in consultas:
