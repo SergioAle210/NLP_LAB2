@@ -193,33 +193,6 @@ def evaluar_grupo(consultas, documentos, embeddings_documentos, modelo, titulo):
     return mejores_similitudes
 
 
-REFLEXION = """
-La búsqueda semántica funcionó mejor en "¿Qué ocurre si el juego termina con
-los dos equipos igualados?": recuperó con score 0.7213 la oración "¿Qué
-sucede cuando el marcador está empatado al terminar el partido?" sin
-compartir vocabulario relevante ("igualados" vs. "empatado"), mientras que
-la búsqueda literal ubicó primero un documento distinto sobre "tiro de dos
-puntos" solo por coincidir en la palabra "dos". La búsqueda por palabras
-clave fue igual de efectiva cuando la consulta comparte vocabulario literal
-y relevante, como en "¿Qué pasa si camino con el balón sin driblar?", donde
-ambos métodos coincidieron en el mismo documento top-1 gracias a la palabra
-"balón". El resultado más inesperado fue que ninguno de los dos métodos
-recuperó en el top-3 la oración sobre la función del base para la consulta
-"¿Cuál es el trabajo del jugador que organiza el ataque?": el modelo
-semántico priorizó "rebote ofensivo" y "pantalla ofensiva" por similitud
-superficial, y la búsqueda por palabras clave solo empató en la palabra
-genérica "jugador". La principal limitación del modelo de embeddings es que
-no separa con claridad los dominios: las consultas de mascotas obtuvieron
-similitudes de hasta 0.44 con el corpus de baloncesto por compartir
-estructura de pregunta y palabras genéricas ("jugador", "tiempo",
-"correr"), dejando apenas 0.1433 de diferencia promedio frente al tema
-correcto. Para mejorar el sistema, ampliaría el corpus con oraciones sobre
-cada rol (base, pívot, alero) y definiría un umbral mínimo de similitud
-para descartar resultados irrelevantes, combinando ambos métodos en un
-ranking híbrido.
-"""
-
-
 def main():
     print(f"Cargando modelo local: {NOMBRE_MODELO}")
     modelo = SentenceTransformer(NOMBRE_MODELO)
@@ -260,10 +233,6 @@ def main():
     print(f"Promedio del mejor resultado para mascotas:   {promedio_mascotas:.4f}")
     print(f"Diferencia a favor del tema correcto:          {diferencia:.4f}")
 
-    print("\n" + "=" * 80)
-    print("REFLEXIÓN")
-    print("=" * 80)
-    print(REFLEXION.strip())
 
 
 if __name__ == "__main__":
